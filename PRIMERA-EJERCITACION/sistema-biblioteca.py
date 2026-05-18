@@ -8,9 +8,11 @@ class Libro:
 
     #def prestar() cambia estado a NO DISPONIBLE (assert)
     def prestar(self):
-        assert self.disponibilidad == True, "El libro no está disponible :("
-        self.disponibilidad = False
-        print(f'El libro "{self.titulo}" fue prestado')
+        if self.disponibilidad == False: 
+            print("El libro no está disponible :(")
+        else:
+            print(f'El libro "{self.titulo}" fue prestado')
+            self.disponibilidad = False
 
     #def devolver() cambia estado a DISPONIBLE
     def devolver(self):
@@ -27,11 +29,12 @@ class Libro:
 
 
 class Usuario:
-    def __init__(self, nombre, edad, libros_prestados, preferencias):
+    def __init__(self, nombre, edad, libros_prestados, preferencias, tipo_usuario="comun"):
         self.nombre = nombre
         self.edad = edad
         self.libros_prestados = []
         self.preferencias = preferencias
+        self.tipo_usuario = tipo_usuario
 
     #def tomar_prestado (recibe un objeto de Libro) llama a prestar() y sumarlo de la lista del usuario
     def tomar_prestado(self, libro):
@@ -45,10 +48,11 @@ class Usuario:
 
     #def perfil() si el usuario quiere se le entrega la info de su perfil
     def perfil(self):
-        print(f'''Nombre: {self.nombre}
-               Edad:{self.edad}
-               Libros prestados: {self.libros_prestados}
-               Preferencias: {self.preferencias}''')
+        print(f'''
+              Nombre: {self.nombre}
+              Edad:{self.edad}
+              Libros prestados: {self.libros_prestados}
+              Preferencias: {self.preferencias}''')
     
     #def recomendacion() si el usuario quiere se le entregan recomendaciones
     def recomendacion(self, lista_libros):
@@ -63,6 +67,51 @@ class Usuario:
                         continue
                     print(f"- {libro.titulo} ({libro.categoria})")
 
+class Bibliotecario(Usuario):
+    def __init__(self, nombre, edad, libros_prestados, preferencias, tipo_usuario):
+        self.tipo_usuario = "admin"
+        super().__init__(nombre, edad, libros_prestados, preferencias, "admin")
+
+    def agregar_libro(self, biblioteca, libro):
+        biblioteca.append(libro)
+        print(f"{libro.titulo} fue agregado a la biblioteca")
+
+
+    # Eliminar un libro de la biblioteca
+    def eliminar_libro(self, biblioteca, libro):
+        if libro in biblioteca:
+            biblioteca.remove(libro)
+            print(f"{libro.titulo} fue eliminado")
+        else:
+            print("El libro no existe")
+
+
+    # Cambiar disponibilidad
+    def cambiar_disponibilidad(self, libro, estado):
+        libro.disponibilidad = estado
+        print(f"Disponibilidad de {libro.titulo} cambiada")
+
+
+    # Modificar categoría
+    def modificar_categoria(self, libro, nueva_categoria):
+        libro.categoria = nueva_categoria
+        print(f"Categoría actualizada a {nueva_categoria}")
+
+
+    # Ver todos los préstamos
+    def ver_prestamos(self, usuarios):
+
+        print("=== PRÉSTAMOS ACTIVOS ===")
+
+        for usuario in usuarios:
+
+            if len(usuario.libros_prestados) > 0:
+
+                print(f"\n{usuario.nombre}:")
+
+                for libro in usuario.libros_prestados:
+                    print(f"- {libro.titulo}")
+
 libro1 = Libro("Harry Potter", "Rowling", True, "Fantasía", "Magia")
 libro2 = Libro("IT", "Stephen King", True, "Terror", "Payaso")
 libro3 = Libro("Dune", "Frank Herbert", True, "Ciencia ficción", "Planetas")
@@ -74,10 +123,35 @@ libro8 = Libro("Fundación", "Isaac Asimov", True, "Ciencia ficción", "Un cient
 libro9 = Libro("Percy Jackson y el ladrón del rayo", "Rick Riordan", True, "Fantasía", "Un joven descubre que es hijo de un dios griego.")
 libro10 = Libro("Sherlock Holmes: Estudio en escarlata", "Arthur Conan Doyle", True, "Misterio", "El primer caso del detective Sherlock Holmes.")
 
-usuario1 = Usuario("Morena", 17, 1, ["Fantasía"])
-usuario2 = Usuario("Emilia", 17, 2, ["Distopía"])
+usuario1 = Usuario("Morena", 17, 1, ["Fantasía"], "comun")
+usuario2 = Usuario("Emilia", 17, 2, ["Distopía"], "comun")
+usuario3 = Bibliotecario("Carlos", 35, 0, ["Historia"], "admin")
 
 biblioteca = [libro1, libro2, libro3, libro4, libro5, libro6, libro7, libro8, libro9, libro10]
+
+usuarios = [usuario1, usuario2, usuario3]
+
+def buscar_usuario(nombre_usuario):
+    for usuario in usuarios:
+        if usuario.nombre == nombre_usuario:
+            return usuario
+        
+    return None
+
+while True:
+    print("\n--- LOGIN ---")
+
+    usuario_ingresado=input("Nombre de usuario: ")
+
+    usuario_actual=buscar_usuario(usuario_ingresado)
+
+    if usuario_actual:
+        print(f"\nBienvenido {usuario_actual.nombre}")
+        break
+
+    else:
+
+        print("Usuario inexistente")
 
 #usuario1.recomendacion(biblioteca)
 
@@ -90,6 +164,12 @@ while True:
     print("5. Ver información de un libro")
     print("6. Ver recomendaciones")
     print("7. Salir")
+
+
+    if usuario_actual.tipo_usuario=="admin":
+        print("8. Agregar libro")
+        print("9. Eliminar libro")
+        print("10. Ver libros prestados")
 
     opcion = input("Elegí una opción: ")
 
@@ -131,7 +211,7 @@ while True:
 
     # PERFIL
     elif opcion == "4":
-        usuario1.mas_info()
+        usuario_actual.perfil()
 
     # INFO LIBRO
     elif opcion == "5":
@@ -155,6 +235,31 @@ while True:
     elif opcion == "7":
         print("Saliendo del sistema...")
         break
+
+    elif opcion == "8" and usuario_actual.tipo_usuario == "admin":
+        titulo = input("Título del libro: ")
+        autor = input("Autor: ")
+        categoria = input("Categoría: ")
+        síntesis = input("Síntesis: ")
+
+        nuevo_libro = Libro(titulo, autor, categoria, True, síntesis)
+
+        usuario_actual.agregar_libro(biblioteca, nuevo_libro)
+
+
+    elif opcion == "9" and usuario_actual.tipo_usuario == "admin":
+        titulo = input("Libro a eliminar: ")
+
+        for libro in biblioteca:
+            if libro.titulo == titulo:
+                usuario_actual.eliminar_libro(biblioteca, libro)
+                break
+
+
+    elif opcion == "10" and usuario_actual.tipo_usuario == "admin":
+
+        usuario_actual.ver_prestamos(usuarios)
+
 
     else:
         print("Opción inválida.")
