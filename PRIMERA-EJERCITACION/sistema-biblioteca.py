@@ -263,3 +263,5 @@ while True:
 
     else:
         print("Opción inválida.")
+
+#FALTARÍA HACER QUE AL SALIR VUELVA A APARECER EL LOGIN Y SE GUARDEN LOS DATOS ANTERIORES
