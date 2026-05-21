@@ -6,19 +6,21 @@ from SistemaUsuarios import *
 from Biblioteca import *
 from storage import *
 
+#VERIFICAR PEDIDO CONTRASEÑA A BIBLIOTECARIO Y MOSTRAR TITULOS EN VER MI PERFIL (NO LA LISTA)
+
 # =========================
 # CARGA DE DATOS (JSON)
 # =========================
 
 libros_lista = cargar_libros()
-usuarios_lista = cargar_usuarios()
+usuarios_lista = guardar_usuarios(usuarios)
 
 # =========================
 # SISTEMAS
 # =========================
 
-sistema_usuarios = SistemaUsuarios(usuarios_lista)
-sistema_biblioteca = Biblioteca(libros_lista)
+sistema_usuarios = SistemaUsuarios(usuarios)
+sistema_biblioteca = Biblioteca(biblioteca)
 
 # =========================
 # LOOP PRINCIPAL
@@ -40,9 +42,9 @@ while True:
         print("6. Ver recomendaciones")
 
         if usuario_actual.tipo_usuario == "admin":
-            print("8. Agregar libro")
-            print("9. Eliminar libro")
-            print("10. Ver libros prestados")
+            print("7. Agregar libro")
+            print("8. Eliminar libro")
+            print("9. Ver libros prestados")
 
         print("x. Cerrar sesión")
 
@@ -136,7 +138,7 @@ while True:
         # =========================
         # AGREGAR LIBRO
         # =========================
-        elif opcion == "8" and usuario_actual.tipo_usuario == "admin":
+        elif opcion == "7" and usuario_actual.tipo_usuario == "admin":
 
             titulo = input("Título del libro: ")
             autor = input("Autor: ")
@@ -151,14 +153,19 @@ while True:
                 sintesis
             )
 
-            sistema_biblioteca.agregar_libro(nuevo_libro)
+            if usuario_actual.verificar_contraseña():
+                sistema_biblioteca.agregar_libro(nuevo_libro)
+                guardar_libros(sistema_biblioteca.libros)
 
-            guardar_libros(sistema_biblioteca.libros)
+            else:
+                print("Contraseña incorrecta")
+
+
 
         # =========================
         # ELIMINAR LIBRO
         # =========================
-        elif opcion == "9" and usuario_actual.tipo_usuario == "admin":
+        elif opcion == "8" and usuario_actual.tipo_usuario == "admin":
 
             titulo = input("Libro a eliminar: ")
 
@@ -169,7 +176,7 @@ while True:
         # =========================
         # PRÉSTAMOS ADMIN
         # =========================
-        elif opcion == "10" and usuario_actual.tipo_usuario == "admin":
+        elif opcion == "9" and usuario_actual.tipo_usuario == "admin":
 
             sistema_usuarios.ver_prestamos()
 

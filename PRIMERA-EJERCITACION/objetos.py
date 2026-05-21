@@ -14,9 +14,9 @@ libro8 = Libro("Fundación", "Isaac Asimov", True, "Ciencia ficción", "Un cient
 libro9 = Libro("Percy Jackson y el ladrón del rayo", "Rick Riordan", True, "Fantasía", "Un joven descubre que es hijo de un dios griego.")
 libro10 = Libro("Sherlock Holmes: Estudio en escarlata", "Arthur Conan Doyle", True, "Misterio", "El primer caso del detective Sherlock Holmes.")
 
-usuario1 = Usuario("Morena", 17, 1, ["Fantasía"])
-usuario2 = Usuario("Emilia", 17, 2, ["Distopía"])
-usuario3 = Bibliotecario("Carlos", 35, ["Historia"])
+usuario1 = Usuario("Morena", 17, ["Fantasía"], "123")
+usuario2 = Usuario("Emilia", 17, ["Distopía"], "456")
+usuario3 = Bibliotecario("Carlos", 35, ["Historia"], "789", "admin")
 
 biblioteca = [libro1, libro2, libro3, libro4, libro5, libro6, libro7, libro8, libro9, libro10]
 

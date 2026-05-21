@@ -33,7 +33,7 @@ class Libro:
             "autor": self.autor,
             "categoria": self.categoria,
             "disponibilidad": self.disponibilidad,
-            "sintesis": self.sintesis
+            "sintesis": self.síntesis
         }
 
 

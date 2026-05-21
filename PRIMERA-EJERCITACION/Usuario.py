@@ -1,10 +1,11 @@
 class Usuario:
-    def __init__(self, nombre, edad, preferencias, tipo_usuario="comun"):
+    def __init__(self, nombre, edad, preferencias, contraseña, tipo_usuario="comun"):
         self.nombre = nombre
         self.edad = edad
-        self.libros_prestados = []
         self.preferencias = preferencias
-        self.tipo_usuario = tipo_usuario
+        self.contraseña = contraseña
+        self.tipo_usuario = tipo_usuario        
+        self.libros_prestados = []
 
     #def tomar_prestado (recibe un objeto de Libro) llama a prestar() y sumarlo de la lista del usuario
     def tomar_prestado(self, libro):
@@ -36,6 +37,8 @@ class Usuario:
                     if self.edad < 13 and libro.categoria == "Adulto": # Restricción simple por edad
                         continue
                     print(f"- {libro.titulo} ({libro.categoria})")
+        else:
+            print("No hay libros que se ajusten a tus preferencias.")
     
     def to_dict(self):
         return {
@@ -43,5 +46,19 @@ class Usuario:
             "edad": self.edad,
             "preferencias": self.preferencias,
             "tipo_usuario": self.tipo_usuario,
-            "libros_prestados": [l.titulo for l in self.libros_prestados]
+            "libros_prestados": [l.titulo for l in self.libros_prestados],
+            "contraseña": self.contraseña
         }
+
+    @staticmethod
+    def from_dict(data):
+
+        usuario = Usuario(
+            data["nombre"],
+            data["edad"],
+            data["preferencias"],
+            data["contraseña"],
+            data["tipo_usuario"]
+        )
+
+        return usuario

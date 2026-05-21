@@ -1,0 +1,29 @@
+[
+    {
+        "nombre": "Morena",
+        "edad": 17,
+        "preferencias": [
+            "Fantasía"
+        ],
+        "tipo_usuario": "comun",
+        "libros_prestados": []
+    },
+    {
+        "nombre": "Emilia",
+        "edad": 17,
+        "preferencias": [
+            "Distopía"
+        ],
+        "tipo_usuario": "comun",
+        "libros_prestados": []
+    },
+    {
+        "nombre": "Carlos",
+        "edad": 35,
+        "preferencias": [
+            "Historia"
+        ],
+        "tipo_usuario": "admin",
+        "libros_prestados": []
+    }
+]

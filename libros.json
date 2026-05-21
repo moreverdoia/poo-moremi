@@ -1,0 +1,65 @@
+[
+    {
+        "titulo": "Harry Potter",
+        "autor": "Rowling",
+        "categoria": "Fantasía",
+        "disponibilidad": true,
+        "sintesis": "Magia"
+    },
+    {
+        "titulo": "IT",
+        "autor": "Stephen King",
+        "categoria": "Terror",
+        "disponibilidad": true,
+        "sintesis": "Payaso"
+    },
+    {
+        "titulo": "Dune",
+        "autor": "Frank Herbert",
+        "categoria": "Ciencia ficción",
+        "disponibilidad": true,
+        "sintesis": "Planetas"
+    },
+    {
+        "titulo": "El Hobbit",
+        "autor": "J.R.R. Tolkien",
+        "categoria": "Fantasía",
+        "disponibilidad": true,
+        "sintesis": "La aventura de Bilbo Bolsón y un grupo de enanos."
+    },
+    {
+        "titulo": "Los Juegos del Hambre",
+        "autor": "Suzanne Collins",
+        "categoria": "Distopía",
+        "disponibilidad": true,
+        "sintesis": "Un torneo mortal organizado por un gobierno autoritario."
+    },
+    {
+        "titulo": "Drácula",
+        "autor": "Bram Stoker",
+        "categoria": "Terror",
+        "disponibilidad": true,
+        "sintesis": "La historia del famoso vampiro Conde Drácula."
+    },
+    {
+        "titulo": "Fundación",
+        "autor": "Isaac Asimov",
+        "categoria": "Ciencia ficción",
+        "disponibilidad": true,
+        "sintesis": "Un científico intenta salvar el conocimiento de la galaxia."
+    },
+    {
+        "titulo": "Percy Jackson y el ladrón del rayo",
+        "autor": "Rick Riordan",
+        "categoria": "Fantasía",
+        "disponibilidad": true,
+        "sintesis": "Un joven descubre que es hijo de un dios griego."
+    },
+    {
+        "titulo": "Sherlock Holmes: Estudio en escarlata",
+        "autor": "Arthur Conan Doyle",
+        "categoria": "Misterio",
+        "disponibilidad": true,
+        "sintesis": "El primer caso del detective Sherlock Holmes."
+    }
+]
